@@ -1,0 +1,163 @@
+/* Security Smart - look moderno sobre el tema Atlántico.
+   Mantiene el logo y el banner del cliente; solo cambia el estilo. */
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+:root{
+  --ss-navy:#081a3a;
+  --ss-navy-2:#0f2a5c;
+  --ss-blue:#1f5fd6;
+  --ss-blue-2:#3382fa;
+  --ss-red:#e5322d;
+  --ss-ink:#14213d;
+  --ss-soft:#f3f6fc;
+  --ss-line:rgba(20,33,61,.10);
+  --ss-radius:16px;
+  --ss-shadow:0 10px 30px rgba(8,26,58,.12);
+  --ss-shadow-lg:0 22px 50px rgba(8,26,58,.20);
+  --ss-ease:cubic-bezier(.22,.8,.3,1);
+}
+
+html{scroll-behavior:smooth}
+body,button,input,select,textarea,.btn{font-family:"Plus Jakarta Sans","IBM Plex Sans",sans-serif!important}
+body{color:var(--ss-ink);background:var(--ss-soft)!important;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.h1,.h2,.h3{font-family:"Plus Jakarta Sans",sans-serif!important;font-weight:800!important;letter-spacing:-.02em;color:var(--ss-navy)}
+::selection{background:var(--ss-blue-2);color:#fff}
+
+/* ---------- Menú lateral ---------- */
+.sidebar-content,.sidebar-content-transparent{
+  background:linear-gradient(180deg,var(--ss-navy) 0%,var(--ss-navy-2) 100%)!important;
+  border-right:1px solid rgba(255,255,255,.06);
+  box-shadow:12px 0 40px rgba(8,26,58,.25);
+}
+.logo-img-container{display:inline-block;padding:10px 14px;margin-bottom:8px;background:rgba(255,255,255,.96);border-radius:18px;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.logo-img{transition:transform .5s var(--ss-ease),filter .5s var(--ss-ease)}
+.logo-img:hover{transform:scale(1.05)}
+.nav-list-link,.nav-account-link,.footer-menu-link,.label-title,.logo-text{font-family:"Plus Jakarta Sans",sans-serif!important}
+.nav-list-link{
+  position:relative;display:block;padding:11px 14px 11px 18px!important;margin:3px 0;
+  font-weight:600!important;font-size:15px!important;letter-spacing:.01em;
+  color:rgba(255,255,255,.82)!important;border-radius:12px;
+  transition:background .3s var(--ss-ease),color .3s var(--ss-ease),transform .3s var(--ss-ease);
+}
+.nav-list-link::before{
+  content:"";position:absolute;left:0;top:50%;width:4px;height:0;border-radius:4px;
+  background:linear-gradient(var(--ss-blue-2),var(--ss-red));transform:translateY(-50%);
+  transition:height .3s var(--ss-ease);
+}
+.nav-list-link:hover,.nav-list-link:focus{background:rgba(255,255,255,.08);color:#fff!important;transform:translateX(4px)}
+.nav-list-link:hover::before{height:60%}
+.nav-account-link{color:rgba(255,255,255,.75)!important;font-weight:600;transition:color .25s}
+.nav-account-link:hover{color:#fff!important}
+.nav-secondary{border-top:1px solid rgba(255,255,255,.08)}
+
+/* ---------- Barra superior (buscar / carrito) ---------- */
+.utilities-container{
+  background:rgba(255,255,255,.82)!important;backdrop-filter:blur(14px) saturate(1.4);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);
+  border-radius:0 0 0 18px;box-shadow:var(--ss-shadow);
+}
+.utilities-link{transition:transform .25s var(--ss-ease)}
+.utilities-link:hover{transform:scale(1.12)}
+
+/* ---------- Banner principal (imagen del cliente) ---------- */
+.js-home-sections-container{padding-top:0}
+.section-slider,.nube-slider-home{overflow:hidden;border-radius:0 0 var(--ss-radius) var(--ss-radius)}
+.slider-slide{position:relative}
+.slider-image{transition:transform 8s ease-out}
+.swiper-slide-active .slider-image,.slider-slide:hover .slider-image{transform:scale(1.035)}
+.swiper-pagination-bullet{width:9px;height:9px;background:#fff!important;opacity:.55;transition:all .3s var(--ss-ease)}
+.swiper-pagination-bullet-active{opacity:1;width:28px;border-radius:6px;background:var(--ss-blue-2)!important}
+
+/* ---------- Sección de marcas ---------- */
+.section-brands-home{
+  margin:28px 16px;padding:38px 28px!important;background:#fff;border-radius:var(--ss-radius);
+  box-shadow:var(--ss-shadow);border:1px solid var(--ss-line);
+}
+.label-title{
+  display:inline-block;padding:7px 14px;margin-bottom:14px!important;border-radius:999px;
+  background:rgba(51,130,250,.10);color:var(--ss-blue)!important;font-weight:700;letter-spacing:.01em;
+  font-size:13px!important;line-height:1.4;
+}
+.section-brands-home .h1{font-size:clamp(26px,3.2vw,40px)!important;position:relative;padding-bottom:14px}
+.section-brands-home .h1::after{
+  content:"";position:absolute;left:0;bottom:0;width:56px;height:4px;border-radius:4px;
+  background:linear-gradient(90deg,var(--ss-blue-2),var(--ss-red));
+}
+.brand-image-container{display:flex;align-items:center;justify-content:center;padding:14px}
+.brand-image{
+  max-height:84px;width:auto;object-fit:contain;filter:grayscale(.35);opacity:.9;
+  transition:filter .35s,opacity .35s,transform .35s var(--ss-ease);
+}
+.brand-image:hover{filter:none;opacity:1;transform:translateY(-4px) scale(1.04)}
+.swiper-button-prev,.swiper-button-next{
+  width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:var(--ss-shadow);
+  transition:transform .25s var(--ss-ease),box-shadow .25s;
+}
+.swiper-button-prev:hover,.swiper-button-next:hover{transform:scale(1.1);box-shadow:var(--ss-shadow-lg)}
+
+/* ---------- Botones ---------- */
+.btn,.btn-primary,.newsletter-btn,input[type=submit]{
+  border-radius:999px!important;font-weight:700!important;letter-spacing:.02em;
+  transition:transform .25s var(--ss-ease),box-shadow .25s var(--ss-ease),background-position .4s!important;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--ss-blue) 0%,var(--ss-blue-2) 100%)!important;
+  background-size:160% 100%;border:0!important;color:#fff!important;
+  box-shadow:0 8px 22px rgba(31,95,214,.35);
+}
+.btn-primary:hover,.btn-primary:focus{transform:translateY(-3px);box-shadow:0 14px 30px rgba(31,95,214,.45);background-position:100% 0}
+.btn-primary:active{transform:translateY(-1px)}
+
+/* ---------- Formularios ---------- */
+.form-control,.form-select{
+  border-radius:12px!important;border:1px solid var(--ss-line)!important;background:#fff;
+  transition:border-color .25s,box-shadow .25s;
+}
+.form-control:focus,.form-select:focus{border-color:var(--ss-blue-2)!important;box-shadow:0 0 0 4px rgba(51,130,250,.18)!important;outline:0}
+
+/* ---------- Tarjetas de producto (cuando se carguen) ---------- */
+.item,.item-product,.js-item-product{
+  background:#fff;border-radius:var(--ss-radius);overflow:hidden;box-shadow:var(--ss-shadow);
+  transition:transform .35s var(--ss-ease),box-shadow .35s var(--ss-ease);
+}
+.item:hover,.item-product:hover,.js-item-product:hover{transform:translateY(-6px);box-shadow:var(--ss-shadow-lg)}
+.item-image img,.item-image-container img{transition:transform .6s var(--ss-ease)}
+.item:hover .item-image img,.item-product:hover .item-image img{transform:scale(1.06)}
+.item-price,.price{color:var(--ss-blue);font-weight:800}
+.label-accent,.label.label-accent{background:var(--ss-red)!important;color:#fff!important;border-radius:999px}
+
+/* ---------- Pie de página ---------- */
+footer.footer-rounded,.footer-rounded{
+  background:linear-gradient(180deg,var(--ss-navy-2),var(--ss-navy))!important;color:rgba(255,255,255,.85)!important;
+  border-radius:28px 28px 0 0;margin-top:34px;
+}
+.footer-menu-link{color:rgba(255,255,255,.8)!important;font-weight:600;transition:color .25s,padding-left .25s var(--ss-ease)}
+.footer-menu-link:hover{color:#fff!important;padding-left:8px}
+.footer-legal,.footer-legal a{color:rgba(255,255,255,.7)!important}
+.footer-legal{border-top:1px solid rgba(255,255,255,.10)}
+.newsletter .form-control{background:rgba(255,255,255,.08)!important;color:#fff!important;border-color:rgba(255,255,255,.22)!important}
+.newsletter .form-control::placeholder{color:rgba(255,255,255,.55)}
+
+/* ---------- Avisos (cookies / carrito) ---------- */
+.notification{
+  border-radius:var(--ss-radius)!important;box-shadow:var(--ss-shadow-lg)!important;
+  background:rgba(255,255,255,.92)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--ss-line)!important;
+}
+
+/* ---------- Animaciones de entrada ---------- */
+.ss-reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ss-ease),transform .8s var(--ss-ease)}
+.ss-reveal.ss-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .ss-reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- Celular ---------- */
+@media (max-width:767px){
+  .section-brands-home{margin:18px 10px;padding:26px 18px!important}
+  .utilities-container{border-radius:0 0 0 14px}
+  .section-slider,.nube-slider-home{border-radius:0 0 12px 12px}
+  .btn-primary{width:100%}
+}
