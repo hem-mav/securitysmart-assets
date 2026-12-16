@@ -4,7 +4,7 @@
   if (window.__ssLoaded) return;
   window.__ssLoaded = true;
 
-  var BASE = (document.currentScript && document.currentScript.src || "").replace(/[^\/]*$/, "");
+  var BASE = "https://hem-mav.github.io/securitysmart-assets/";
   function addCss() {
     if (!BASE || document.getElementById("ss-css")) return;
     var l = document.createElement("link");
